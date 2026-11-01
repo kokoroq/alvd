@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/kokoroq/alvd/main/docs/alvd.schema.json",
+  "title": "ALVD configuration file (alvd.json)",
+  "description": "Parameters of an Azure Local virtual machine deployment, shared by the recommended deploy and the auto deploy. Every value is a string. A value that has not been entered yet is the empty string, so each pattern also accepts \"\". Passwords are never stored. Readers must ignore unknown properties and treat missing ones as empty, which is why additionalProperties is true: adding a property does not change schemaVersion.",
+  "type": "object",
+  "required": [
+    "schemaVersion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of this file format. Raised only by a change that old readers cannot cope with (renaming / removing a property, changing a type or a meaning). A file without it was saved before the version existed and is read as version 1; ALVD always writes it. Files with a newer version than the reader supports are loaded as far as possible with a warning."
+    },
+    "currentPhase": {
+      "description": "Deploy phase the file was saved in: Phase.1 / Phase.2 are the steps of the recommended deploy, Auto is the auto deploy.",
+      "enum": [
+        "Phase.1",
+        "Phase.2",
+        "Auto",
+        ""
+      ]
+    },
+    "selectSwitch": {
+      "description": "Virtual switch choice: use an existing external switch (existExternalSwitchName) or create a new one (newExternalSwitchName, networkAdapterName).",
+      "enum": [
+        "existing",
+        "new",
+        ""
+      ]
+    },
+    "newExternalSwitchName": {
+      "type": "string",
+      "description": "Name of the external virtual switch to create (selectSwitch = new)."
+    },
+    "networkAdapterName": {
+      "type": "string",
+      "description": "Physical network adapter of the Hyper-V host that the new switch is bound to (selectSwitch = new)."
+    },
+    "existExternalSwitchName": {
+      "type": "string",
+      "description": "Name of an existing external virtual switch (selectSwitch = existing)."
+    },
+    "vhdxPath": {
+      "type": "string",
+      "description": "Folder on the Hyper-V host where the VHDX files are created.",
+      "examples": [
+        "C:\\Virtual Hard Disks\\"
+      ]
+    },
+    "vmConfigPath": {
+      "type": "string",
+      "description": "Folder on the Hyper-V host where the VM configuration is stored."
+    },
+    "isoPath": {
+      "type": "string",
+      "description": "Path on the Hyper-V host of the Azure Local OS ISO image.",
+      "examples": [
+        "C:\\ISO\\AzureLocal.iso"
+      ]
+    },
+    "nodeName": {
+      "type": "string",
+      "description": "Name of the virtual machine (also used in the file names of its VHDX files).",
+      "examples": [
+        "AZL-Node01"
+      ]
+    },
+    "vCPUCount": {
+      "$ref": "#/$defs/positiveIntegerString",
+      "description": "Number of virtual processors."
+    },
+    "vmMemory": {
+      "$ref": "#/$defs/positiveIntegerString",
+      "description": "Startup memory in GB (static, not dynamic)."
+    },
+    "bootDiskSize": {
+      "$ref": "#/$defs/positiveIntegerString",
+      "description": "Size of the boot disk in GB."
+    },
+    "s2DDiskCount": {
+      "$ref": "#/$defs/positiveIntegerString",
+      "description": "Number of data disks for Storage Spaces Direct."
+    },
+    "s2DDiskSize": {
+      "$ref": "#/$defs/positiveIntegerString",
+      "description": "Size of each S2D data disk in GB."
+    },
+    "computerName": {
+      "type": "string",
+      "pattern": "^(?![0-9]+$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,13}[A-Za-z0-9])?)?$",
+      "description": "Computer name of the guest OS (auto deploy): a NetBIOS name of 1-15 letters, digits and hyphens, neither starting nor ending with a hyphen and not made of digits only.",
+      "examples": [
+        "AZL-NODE01"
+      ]
+    },
+    "ipv4Address": {
+      "$ref": "#/$defs/ipv4String",
+      "description": "IPv4 address of the VM."
+    },
+    "prefixLength": {
+      "type": "string",
+      "pattern": "^(?:0*(?:[0-9]|[12][0-9]|3[0-2]))?$",
+      "description": "Prefix length (0-32) of the network of the VM.",
+      "examples": [
+        "24"
+      ]
+    },
+    "defaultGateway": {
+      "$ref": "#/$defs/ipv4String",
+      "description": "Default gateway of the VM."
+    },
+    "dnsAddress": {
+      "$ref": "#/$defs/ipv4String",
+      "description": "DNS server of the VM."
+    },
+    "ntpServers": {
+      "type": "string",
+      "pattern": "^[,;\\s]*(?:[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?(?:[,;\\s]+[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?)*)?[,;\\s]*$",
+      "description": "NTP servers (auto deploy), host names or IPv4 addresses separated by commas, semicolons or white space. Empty: the time source is not configured.",
+      "examples": [
+        "ntp.nict.jp",
+        "192.168.1.1, ntp.nict.jp"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "positiveIntegerString": {
+      "type": "string",
+      "pattern": "^(?:0*[1-9][0-9]*)?$",
+      "examples": [
+        "8"
+      ]
+    },
+    "ipv4String": {
+      "type": "string",
+      "pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9]{1,2})(?:\\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9]{1,2})){3})?$",
+      "examples": [
+        "192.168.1.100"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": 1,
+      "currentPhase": "Auto",
+      "selectSwitch": "existing",
+      "newExternalSwitchName": "",
+      "networkAdapterName": "",
+      "existExternalSwitchName": "External-Switch",
+      "vhdxPath": "C:\\Virtual Hard Disks\\",
+      "vmConfigPath": "C:\\Virtual Machines\\",
+      "isoPath": "C:\\ISO\\AzureLocal.iso",
+      "nodeName": "AZL-Node01",
+      "vCPUCount": "8",
+      "vmMemory": "32",
+      "bootDiskSize": "128",
+      "s2DDiskCount": "4",
+      "s2DDiskSize": "1024",
+      "computerName": "AZL-NODE01",
+      "ipv4Address": "192.168.1.100",
+      "prefixLength": "24",
+      "defaultGateway": "192.168.1.1",
+      "dnsAddress": "192.168.1.1",
+      "ntpServers": "ntp.nict.jp"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "ALVD tool",
+  "outputfilename": "alvd",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "kokoroq",
+    "email": "kokoroq.ext@outlook.com"
+  },
+  "info": {
+    "companyName": "Team kokoroq",
+    "productName": "ALVD",
+    "productVersion": "0.2.0",
+    "copyright": "Copyright (c) 2026 - present kokoroq",
+    "comments": "App for creating VM for evaluation"
+  },
+  "obfuscated": false,
+  "garbleargs": "-literals -tiny -seed=myrandomseed"
+}
