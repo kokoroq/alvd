@@ -1,7 +1,9 @@
 package applog
 
 import (
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -45,5 +47,33 @@ func TestNilLogIsSafe(t *testing.T) {
 	lg.Close()
 	if lg.Path() != "" || lg.Mask("abc") != "abc" {
 		t.Error("a nil log must do nothing")
+	}
+}
+
+// NewMasking creates no file, but it still masks the secrets and is safe to use everywhere.
+func TestNewMaskingWritesNoFile(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("LOCALAPPDATA", dir)
+	t.Setenv("XDG_STATE_HOME", dir)
+	t.Setenv("HOME", dir)
+	lg := NewMasking("S3cret!pw")
+	lg.Infof("password is %s", "S3cret!pw")
+	lg.Output("step", "S3cret!pw")
+	if lg.Path() != "" {
+		t.Errorf("no log file is expected, got %q", lg.Path())
+	}
+	if got := lg.Mask("failed with S3cret!pw"); strings.Contains(got, "S3cret!pw") {
+		t.Errorf("the secret was not masked: %q", got)
+	}
+	lg.Close()
+	var files []string
+	_ = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			files = append(files, p)
+		}
+		return nil
+	})
+	if len(files) != 0 {
+		t.Errorf("no file must be created: %v", files)
 	}
 }

@@ -2,6 +2,7 @@
 package pwsh
 
 import (
+	"context"
 	"fmt"
 	"os/exec"
 	"runtime"
@@ -23,6 +24,11 @@ func Quote(s string) string {
 
 // Run runs a PowerShell script on the local (client) machine and returns its combined output.
 func Run(script string) (string, error) {
+	return RunContext(context.Background(), script)
+}
+
+// RunContext is Run that gives up (and kills PowerShell) when ctx ends.
+func RunContext(ctx context.Context, script string) (string, error) {
 	if len(script) > maxScriptLen {
 		return "", fmt.Errorf("the PowerShell script is too large (%d bytes, limit %d)", len(script), maxScriptLen)
 	}
@@ -41,10 +47,31 @@ func Run(script string) (string, error) {
 		return "", fmt.Errorf("unsupported OS: %s", runtime.GOOS)
 	}
 
-	cmd := exec.Command(command, args...)
+	cmd := exec.CommandContext(ctx, command, args...)
 	hideWindow(cmd) // never show the PowerShell window in front of ALVD
 	out, err := cmd.CombinedOutput()
 	return string(out), err
+}
+
+// RunStepTimeout is RunStep with a time limit.
+func RunStepTimeout(lg *applog.Log, step, script string, limit time.Duration) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	defer cancel()
+	lg.Infof("PowerShell step started: %s (time limit %s)", step, limit)
+	start := time.Now()
+	out, err := RunContext(ctx, script)
+	elapsed := time.Since(start).Round(time.Millisecond)
+	if err == nil && ctx.Err() == nil {
+		lg.Infof("PowerShell step finished: %s (elapsed %s)", step, elapsed)
+		// the listing itself is not logged (it can be long); only failures keep their output
+		return out, nil
+	}
+	if ctx.Err() != nil {
+		err = fmt.Errorf("timed out after %s: %w", limit, ctx.Err())
+	}
+	lg.Errorf("PowerShell step failed: %s (%v, elapsed %s)", step, err, elapsed)
+	lg.Output(step, out)
+	return out, err
 }
 
 // RunStep runs a script and records the step in the log.

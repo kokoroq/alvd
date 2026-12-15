@@ -149,8 +149,9 @@ func TestRunAutoValidation(t *testing.T) {
 		"ntp":          func(v *config.Variables, _ *string) { v.NTPServers = "a b; $(x)" },
 		"password":     func(_ *config.Variables, p *string) { *p = "  " },
 		"weakPassword": func(_ *config.Variables, p *string) { *p = "Abcdefgh1!" }, // shorter than 14 characters
+		"timeZone":     func(v *config.Variables, _ *string) { v.TimeZone = "Tokyo'; calc" },
 	}
-	wantCode := map[string]string{"computerName": msg.ComputerNameInvalid, "ntp": msg.NTPInvalid, "password": msg.PasswordRequired, "weakPassword": msg.PasswordComplexity}
+	wantCode := map[string]string{"computerName": msg.ComputerNameInvalid, "ntp": msg.NTPInvalid, "password": msg.PasswordRequired, "weakPassword": msg.PasswordComplexity, "timeZone": msg.TimeZoneInvalid}
 	for name, mutate := range cases {
 		f := &fake{}
 		r, _ := newRunner(t, f)
@@ -254,6 +255,11 @@ func TestRunPhaseRecommended(t *testing.T) {
 	vars.NTPServers = "bad one!"
 	if me, ok := msg.As(RunPhase(r, vars)); !ok || me.Code != msg.NTPInvalid {
 		t.Error("Phase.2 with an invalid NTP server must fail with NTPInvalid")
+	}
+	vars.NTPServers = "ntp.nict.jp"
+	vars.TimeZone = "bad;zone"
+	if me, ok := msg.As(RunPhase(r, vars)); !ok || me.Code != msg.TimeZoneInvalid {
+		t.Error("Phase.2 with an invalid time zone must fail with TimeZoneInvalid")
 	}
 	vars.CurrentPhase = "Phase.9"
 	if me, ok := msg.As(RunPhase(r, vars)); !ok || me.Code != msg.PhaseUnsupported {

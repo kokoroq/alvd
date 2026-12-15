@@ -83,6 +83,15 @@ const constants = await import(
 )
 constants.AUTO_STAGES.forEach((stage) => used.add(`auto.stage.${stage}`))
 ;['pending', 'running', 'done', 'failed'].forEach((state) => used.add(`auto.state.${state}`))
+// the folder browser: the texts depend on the kind of path (folder / file)
+;['folder', 'file'].forEach((kind) => {
+    used.add(`browse.title.${kind}`)
+    used.add(`browse.hint.${kind}`)
+})
+;['switch', 'adapter'].forEach((kind) => {
+    used.add(`hostpick.title.${kind}`)
+    used.add(`hostpick.hint.${kind}`)
+})
 Object.values(constants.DEPLOY_MODES).forEach((mode) => {
     used.add(`conn.mode.${mode}`)
     used.add(`conn.mode.${mode}.desc`)

@@ -48,6 +48,15 @@ export const ntpServers = (t) => (value) => {
     return null
 }
 
+// Optional. A Windows time zone ID (same rule as ValidateTimeZone in internal/config/config.go).
+// Whether the ID exists is checked by setup.ps1 inside the VM.
+const TIME_ZONE_ID = /^[A-Za-z0-9]([A-Za-z0-9 .()+-]{0,62}[A-Za-z0-9)])?$/
+export const timeZone = (t) => (value) => {
+    const text = value === undefined || value === null ? '' : String(value).trim()
+    if (text !== '' && !TIME_ZONE_ID.test(text)) return t('common.timeZone', { value: text })
+    return null
+}
+
 // NetBIOS computer name: 1-15 letters / digits / hyphens, no leading / trailing hyphen, not digits only.
 // (Same rule as ValidateComputerName in internal/config/config.go.)
 export const computerName = (t) => (value) => {

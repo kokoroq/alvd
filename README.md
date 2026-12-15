@@ -132,7 +132,7 @@ Enable-PSRemoting -Force
    - **Auto deploy**: enter all parameters on the one screen (including the computer name and the administrator password of the guest OS) and click "Start auto deploy". Steps 2 to 4 are done for you; go to step 5 when it has finished
 2. In the **"1. Create" tab**, enter the virtual switch, disk path, and VM profile (vCPU / memory / disk size, etc.) to be used for the Azure Local evaluation VM, then click "Start creation"
 3. On the **Hyper-V host**, start the created VM and install Azure Stack HCI OS (after the OS installation, change the hostname if necessary)
-4. In the **"2. Initial Setup" tab**, enter the VM's credentials, IPv4/DNS settings and (optionally) NTP servers, then click "Done" - network configuration, NTP client configuration and enabling of the Hyper-V role are then performed automatically
+4. In the **"2. Initial Setup" tab**, enter the VM's credentials, IPv4/DNS settings and (optionally) NTP servers and the time zone, then click "Done" - the time zone, network and NTP client configuration and the enabling of the Hyper-V role are then performed automatically
 5. Refer to the [Azure Local documentation](https://learn.microsoft.com/en-us/azure/azure-local/deploy/deployment-introduction) to perform Azure Arc registration and Azure Local deployment
 
 Your input can be saved and reused anytime as JSON via "Save As / Open File". The file format is the same for both deploy methods, so a file saved with one method can be opened with the other.

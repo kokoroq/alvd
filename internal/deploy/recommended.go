@@ -38,6 +38,9 @@ func RunPhase(r *Runner, vars config.Variables) error {
 		if err := config.ValidateNTPServers(vars.NTPServers); err != nil {
 			return err
 		}
+		if err := config.ValidateTimeZone(vars.TimeZone); err != nil {
+			return err
+		}
 		return r.runScript(vars, nil, host.Invocation{
 			Script:          "setup.ps1",
 			CredentialParam: paramVMCred,

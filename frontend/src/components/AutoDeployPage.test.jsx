@@ -81,6 +81,39 @@ describe('AutoDeployPage', () => {
         expect(fieldInput('vmUsername')).toBeNull()
     })
 
+    it('has the save / open buttons at the top, above the parameters', async () => {
+        renderPage()
+        for (const label of [ja['main.saveAs'], ja['main.open']]) {
+            const button = screen.getByText(label).closest('button')
+            // the button comes before the first field and before the start button in the document
+            expect(
+                button.compareDocumentPosition(fieldInput('selectSwitch')) & Node.DOCUMENT_POSITION_FOLLOWING
+            ).toBeTruthy()
+            expect(
+                button.compareDocumentPosition(screen.getByText(ja['auto.start']).closest('button')) &
+                    Node.DOCUMENT_POSITION_FOLLOWING
+            ).toBeTruthy()
+        }
+    })
+
+    it('sends the selected time zone', async () => {
+        const user = userEvent.setup()
+        renderPage()
+        await fill(user, { ...VALID, timeZone: 'Tokyo Standard Time' })
+        await user.click(screen.getByText(ja['auto.start']))
+        await waitFor(() => expect(backend.current.RunAutoDeploy).toHaveBeenCalledTimes(1))
+        expect(backend.current.RunAutoDeploy.mock.calls[0][0].timeZone).toBe('Tokyo Standard Time')
+    })
+
+    it('sends an empty time zone (= do not change) when none is selected', async () => {
+        const user = userEvent.setup()
+        renderPage()
+        await fill(user, VALID)
+        await user.click(screen.getByText(ja['auto.start']))
+        await waitFor(() => expect(backend.current.RunAutoDeploy).toHaveBeenCalledTimes(1))
+        expect(backend.current.RunAutoDeploy.mock.calls[0][0].timeZone).toBe('')
+    })
+
     it('does not call the backend when the input is invalid', async () => {
         const user = userEvent.setup()
         renderPage()

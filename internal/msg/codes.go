@@ -40,11 +40,19 @@ const (
 
 	// --- validation ---
 	NTPInvalid          = "msg.ntp.invalid"
+	TimeZoneInvalid     = "msg.timezone.invalid"
 	ComputerNameInvalid = "msg.computerName.invalid"
 	PasswordRequired    = "msg.password.required"
 	PasswordComplexity  = "msg.password.complexity"
 	PhaseUnsupported    = "msg.phase.unsupported"
 
+	// --- browsing the folders of the host ---
+	BrowseInvalid = "msg.browse.invalid"
+	BrowseDenied  = "msg.browse.denied"
+	BrowseFailed  = "msg.browse.failed"
+	NetworkFailed = "msg.network.failed"
+	// HostAccessDenied: the host refused the sign-in of the WinRM session (user name / password / rights).
+	HostAccessDenied = "msg.host.accessdenied"
 	// --- JSON files ---
 	JSONSaveCancelled = "msg.json.saveCancelled"
 	JSONSaveFailed    = "msg.json.saveFailed"

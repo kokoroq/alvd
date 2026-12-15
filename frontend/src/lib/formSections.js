@@ -5,17 +5,21 @@ import {
     ipv4Address,
     prefixLength,
     ntpServers,
+    timeZone,
     computerName,
     adminPassword,
     sameAs,
 } from './validators'
 import { GUEST_ADMIN_ACCOUNT } from './constants'
+import { timeZoneOptions } from './timeZones'
 
 // Section / field definitions shared by the recommended deploy and the auto deploy.
 // Built from `t` so labels and errors follow the selected language.
 //
 // A section is { id, headicon, heading, fields }.
-// A field is { key, label, type, placeholder?, help?, options?, showIf?, validate?, readOnly? }.
+// A field is { key, label, type, placeholder?, help?, options?, emptyLabel?, showIf?, validate?, readOnly?, browse? }.
+// `pick` ('switch' | 'adapter') adds a button that picks an existing virtual switch / physical adapter of the host.
+// `browse` ({ kind: 'folder' | 'file', extensions? }) adds a button that picks a path on the Hyper-V host.
 export const makeSections = (t) => {
     const eg = t('common.eg')
     const text = (key, placeholder, validate) => ({
@@ -44,6 +48,7 @@ export const makeSections = (t) => {
                 },
                 {
                     ...text('existExternalSwitchName', t('f.existExternalSwitchName.ph'), required(t)),
+                    pick: 'switch',
                     showIf: (form) => form.selectSwitch === 'existing',
                 },
                 {
@@ -52,6 +57,7 @@ export const makeSections = (t) => {
                 },
                 {
                     ...text('networkAdapterName', t('f.networkAdapterName.ph'), required(t)),
+                    pick: 'adapter',
                     showIf: (form) => form.selectSwitch === 'new',
                 },
             ],
@@ -61,9 +67,12 @@ export const makeSections = (t) => {
             headicon: 'bi-sign-turn-left',
             heading: t('s.paths'),
             fields: [
-                text('vhdxPath', `${eg} C:\\Virtual Hard Disks\\`, required(t)),
-                text('vmConfigPath', `${eg} C:\\Hyper-V\\`, required(t)),
-                text('isoPath', `${eg} C:\\ISO\\AzureLocal.iso`, required(t)),
+                { ...text('vhdxPath', `${eg} C:\\Virtual Hard Disks\\`, required(t)), browse: { kind: 'folder' } },
+                { ...text('vmConfigPath', `${eg} C:\\Hyper-V\\`, required(t)), browse: { kind: 'folder' } },
+                {
+                    ...text('isoPath', `${eg} C:\\ISO\\AzureLocal.iso`, required(t)),
+                    browse: { kind: 'file', extensions: ['.iso'] },
+                },
             ],
         },
         profile: {
@@ -137,6 +146,15 @@ export const makeSections = (t) => {
                 {
                     ...text('ntpServers', t('f.ntpServers.ph'), ntpServers(t)),
                     help: t('f.ntpServers.help'),
+                },
+                {
+                    key: 'timeZone',
+                    label: t('f.timeZone'),
+                    type: 'select',
+                    options: timeZoneOptions(),
+                    emptyLabel: t('f.timeZone.none'),
+                    help: t('f.timeZone.help'),
+                    validate: timeZone(t),
                 },
             ],
         },

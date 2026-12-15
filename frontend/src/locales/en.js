@@ -92,7 +92,7 @@ export default {
     'f.defaultGateway': 'Default gateway',
     'f.dnsAddress': 'DNS address',
 
-    's.ntp': 'NTP client settings',
+    's.ntp': 'Time settings (NTP / time zone)',
     'f.ntpServers': 'NTP servers (optional)',
     'f.ntpServers.ph': 'e.g. ntp.nict.jp, time.windows.com',
     'f.ntpServers.help':
@@ -188,7 +188,7 @@ export default {
     'f.adminAccount': 'Administrator account',
     'f.adminPassword': 'Administrator password',
     'f.adminPassword.help':
-        'The password of Administrator in the guest OS. It is not saved to the configuration file (json). Use at least 14 characters, including an upper case letter, a lower case letter, a digit and a special character.',
+        'The password of Administrator in the guest OS. Use at least 14 characters, including an upper case letter, a lower case letter, a digit and a special character.',
     'f.adminPasswordConfirm': 'Administrator password (confirm)',
     'main.dialog.save': 'Select where to save the configuration file (json)',
     'main.dialog.open': 'Select the configuration file (json) to load',
@@ -249,4 +249,53 @@ export default {
     'msg.setup.success': 'Setup completed. Please configure Azure Arc.',
     'msg.auto.failed': 'The auto deploy failed.',
     'msg.auto.success': 'The auto deploy completed. Please configure Azure Arc.',
+
+    // --- time zone (setup of the VM) ---
+    'f.timeZone': 'Time zone (optional)',
+    'f.timeZone.none': 'Do not change',
+    'f.timeZone.help':
+        'Time zone of the VM. It is set independently of the NTP servers. With "Do not change" the current setting of the VM is kept.',
+    'common.timeZone': 'Enter a Windows time zone ID (e.g. Tokyo Standard Time): {value}',
+    'msg.timezone.invalid': 'Invalid time zone: {value}',
+
+    // --- picking a path on the host ---
+    'browse.button': 'Browse...',
+    'browse.hint.folder': 'Pick a folder on the host with the mouse',
+    'browse.hint.file': 'Pick a file on the host with the mouse',
+    'browse.title.folder': 'Select a folder on the host',
+    'browse.title.file': 'Select a file on the host',
+    'browse.address': 'Path on the host',
+    'browse.addressPh': 'e.g. D:\\Hyper-V (press Enter to go)',
+    'browse.breadcrumb': 'Path hierarchy',
+    'browse.go': 'Go',
+    'browse.up': 'Up one level',
+    'browse.refresh': 'Reload',
+    'browse.drives': 'Drives',
+    'browse.loading': 'Loading from the host...',
+    'browse.empty': 'There is nothing to show.',
+    'browse.notFound': 'The specified path does not exist. Showing its nearest existing parent folder.',
+    'browse.truncated':
+        'Only the first {count} items are shown because the folder is large. You can also type a path above and go to it.',
+    'browse.showAll': 'Show all files',
+    'browse.chosen': 'Selected: ',
+    'browse.selectFolder': 'Select this folder',
+    'browse.selectFile': 'Select',
+    'msg.browse.invalid': 'This path cannot be used (it is too long or contains characters that are not allowed).',
+    'msg.browse.denied': 'Cannot access {path} (access denied).',
+    'msg.browse.failed': 'Could not get the folder list from the host.',
+
+    // --- picking a virtual switch / network adapter of the host ---
+    'hostpick.button': 'Select from list...',
+    'hostpick.hint.switch': 'Pick one of the virtual switches of the host',
+    'hostpick.hint.adapter': 'Pick one of the physical network adapters of the host',
+    'hostpick.title.switch': 'Select a virtual switch of the host',
+    'hostpick.title.adapter': 'Select a network adapter of the host',
+    'hostpick.adapterNote': 'An adapter that a virtual switch already uses cannot be selected.',
+    'hostpick.emptySwitch': 'This host has no virtual switch. Choose "Create new" instead.',
+    'hostpick.emptyAdapter': 'No physical network adapter was found.',
+    'hostpick.uses': 'Adapter',
+    'hostpick.inUse': 'In use by the virtual switch "{name}"',
+    'msg.network.failed': 'Could not get the virtual switches / network adapters of the host.',
+    'msg.host.accessdenied':
+        'Could not sign in to the host (access denied). Check: (1) the user name and password of the connection (a domain account as "DOMAIN\\user"), (2) that the user belongs to the Administrators group of the host, (3) for a local account other than the built-in Administrator, the UAC restriction on remote connections (registry value LocalAccountTokenFilterPolicy on the host). Saving the connection does not verify the sign-in, so a failure shows up here for the first time.',
 }

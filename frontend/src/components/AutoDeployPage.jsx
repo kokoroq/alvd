@@ -60,7 +60,17 @@ export default function AutoDeployPage({ onBack }) {
             />
 
             <div className="flex-grow-1 overflow-auto p-4">
-                <h5 className="mb-3">{t('auto.title')}</h5>
+                {/* Save / open alvd.json: at the top, so they can be reached without scrolling down */}
+                <div className="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <h5 className="mb-0">{t('auto.title')}</h5>
+                    <div className="d-flex gap-2 flex-shrink-0">
+                        <JsonFileButtons
+                            onSave={() => f.saveJson(toVariables(form, PHASES.AUTO))}
+                            onLoad={() => f.loadJson()}
+                            disabled={busy}
+                        />
+                    </div>
+                </div>
 
                 <div className="alert alert-warning" role="alert">
                     <i className="bi bi-exclamation-triangle-fill me-2"></i>
@@ -82,13 +92,6 @@ export default function AutoDeployPage({ onBack }) {
                 <StatusMessage message={f.message} />
 
                 <div className="d-flex justify-content-end">
-                    <div className="d-flex gap-2">
-                        <JsonFileButtons
-                            onSave={() => f.saveJson(toVariables(form, PHASES.AUTO))}
-                            onLoad={() => f.loadJson()}
-                            disabled={busy}
-                        />
-                    </div>
                     <button type="button" className="btn btn-primary ms-3" onClick={handleStart} disabled={busy}>
                         {busy ? t('auto.running') : t('auto.start')}
                     </button>

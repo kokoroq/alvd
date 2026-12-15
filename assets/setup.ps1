@@ -9,7 +9,7 @@
 #
 # PLEASE DO NOT EDIT
 #
-#                                               VERSION: 0.0.3
+#                                               VERSION: 0.0.4
 ########################################################################
 
 ########################################################################
@@ -36,10 +36,27 @@ $DGW = $ALPARAM.defaultGateway
 $DNSServer = $ALPARAM.dnsAddress
 # NTP servers (comma / semicolon / space separated). Empty = skip NTP configuration
 $NTPServerList = @(([string]$ALPARAM.ntpServers) -split '[,;\s]+' | Where-Object { $_ -ne '' })
+# Windows time zone ID, e.g. "Tokyo Standard Time". Empty = do not change the time zone
+$TimeZone = ([string]$ALPARAM.timeZone).Trim()
 
 ########################################################################
 #                               BUILD 
 ########################################################################
+
+# Time zone setting
+# Done first (it does not depend on the network) so that an unknown time zone stops the setup
+# before anything else has been changed in the VM.
+if ( -not [string]::IsNullOrEmpty($TimeZone) ) {
+    Write-Output "[CHANGE] Set time zone: $TimeZone"
+    Invoke-Command -VMName $NodeName -Credential $VMCred -ErrorAction Stop -ScriptBlock {
+        param($Id)
+        if ( -not ( Get-TimeZone -ListAvailable | Where-Object { $_.Id -eq $Id } ) ) {
+            throw "The time zone '$Id' is not available on this OS. Use a Windows time zone ID (see: Get-TimeZone -ListAvailable)."
+        }
+        Set-TimeZone -Id $Id -ErrorAction Stop
+        Write-Output "Time zone is now: $( ( Get-TimeZone ).Id )"
+    } -ArgumentList $TimeZone
+}
 
 # Network setting
 Write-Output "[GET] vNIC parameter"

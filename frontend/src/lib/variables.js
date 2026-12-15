@@ -24,6 +24,7 @@ export const VARIABLE_KEYS = [
     'defaultGateway',
     'dnsAddress',
     'ntpServers',
+    'timeZone',
 ]
 
 // Picks the keys of alvd.json from a form (or a loaded file); missing keys become ''.

@@ -90,7 +90,7 @@ export default {
     'f.defaultGateway': 'デフォルトゲートウェイ',
     'f.dnsAddress': 'DNS アドレス',
 
-    's.ntp': 'NTPクライアント設定',
+    's.ntp': '時刻設定（NTP・タイムゾーン）',
     'f.ntpServers': 'NTPサーバー (任意)',
     'f.ntpServers.ph': '例: ntp.nict.jp, time.windows.com',
     'f.ntpServers.help':
@@ -181,7 +181,7 @@ export default {
     'f.adminAccount': '管理者アカウント',
     'f.adminPassword': '管理者パスワード',
     'f.adminPassword.help':
-        'ゲストOSの Administrator のパスワードです。構成ファイル(json)には保存されません。14文字以上で、大文字・小文字・数字・特殊文字をそれぞれ1文字以上含めてください。',
+        'ゲストOSの Administrator のパスワードです。14文字以上で、大文字・小文字・数字・特殊文字をそれぞれ1文字以上含めてください。',
     'f.adminPasswordConfirm': '管理者パスワード（確認）',
     'main.dialog.save': '構成ファイル(json)の保存先を選択してください',
     'main.dialog.open': '読み込む構成ファイル(json)を選択してください',
@@ -241,4 +241,53 @@ export default {
     'msg.setup.success': 'セットアップが完了しました。Azure Arcの設定を行ってください。',
     'msg.auto.failed': '自動デプロイに失敗しました。',
     'msg.auto.success': '自動デプロイが完了しました。Azure Arcの設定を行ってください。',
+
+    // --- time zone (setup of the VM) ---
+    'f.timeZone': 'タイムゾーン (任意)',
+    'f.timeZone.none': '変更しない',
+    'f.timeZone.help':
+        'VMのタイムゾーンです。NTPサーバーの設定とは独立して設定されます。「変更しない」の場合はVMの現在の設定のままです。',
+    'common.timeZone': 'タイムゾーンはWindowsのタイムゾーンID(例: Tokyo Standard Time)で指定してください: {value}',
+    'msg.timezone.invalid': 'タイムゾーンの指定が正しくありません: {value}',
+
+    // --- picking a path on the host ---
+    'browse.button': '参照...',
+    'browse.hint.folder': 'ホスト上のフォルダーをマウスで選択します',
+    'browse.hint.file': 'ホスト上のファイルをマウスで選択します',
+    'browse.title.folder': 'ホストのフォルダーを選択',
+    'browse.title.file': 'ホストのファイルを選択',
+    'browse.address': 'ホスト上のパス',
+    'browse.addressPh': '例: D:\\Hyper-V (Enterで移動)',
+    'browse.breadcrumb': 'パスの階層',
+    'browse.go': '移動',
+    'browse.up': '1つ上のフォルダーへ',
+    'browse.refresh': '再読み込み',
+    'browse.drives': 'ドライブ',
+    'browse.loading': 'ホストから読み込み中...',
+    'browse.empty': '表示できる項目がありません。',
+    'browse.notFound': '指定されたパスは存在しないため、存在する親フォルダーを表示しています。',
+    'browse.truncated':
+        '項目が多いため、先頭の{count}件のみ表示しています。上のパス欄に直接入力して移動することもできます。',
+    'browse.showAll': 'すべてのファイルを表示',
+    'browse.chosen': '選択中: ',
+    'browse.selectFolder': 'このフォルダーを選択',
+    'browse.selectFile': '選択',
+    'msg.browse.invalid': 'このパスは指定できません(長すぎるか、使用できない文字が含まれています)。',
+    'msg.browse.denied': '{path} にアクセスできません(アクセスが拒否されました)。',
+    'msg.browse.failed': 'ホストのフォルダー一覧を取得できませんでした。',
+
+    // --- picking a virtual switch / network adapter of the host ---
+    'hostpick.button': '一覧から選択...',
+    'hostpick.hint.switch': 'ホストにある仮想スイッチを一覧から選択します',
+    'hostpick.hint.adapter': 'ホストの物理ネットワークアダプターを一覧から選択します',
+    'hostpick.title.switch': 'ホストの仮想スイッチを選択',
+    'hostpick.title.adapter': 'ホストのネットワークアダプターを選択',
+    'hostpick.adapterNote': '仮想スイッチで使用中のアダプターは選択できません。',
+    'hostpick.emptySwitch': 'このホストには仮想スイッチがありません。「新規作成」を選択してください。',
+    'hostpick.emptyAdapter': '利用できる物理ネットワークアダプターが見つかりません。',
+    'hostpick.uses': '使用アダプター',
+    'hostpick.inUse': '仮想スイッチ「{name}」で使用中',
+    'msg.network.failed': 'ホストの仮想スイッチ／ネットワークアダプターの一覧を取得できませんでした。',
+    'msg.host.accessdenied':
+        'ホストにサインインできませんでした(アクセスが拒否されました)。次を確認してください。①接続情報のユーザー名とパスワード(ドメインアカウントは「ドメイン名\\ユーザー名」)。②そのユーザーがホストの Administrators グループに属していること。③組み込みの Administrator 以外のローカルアカウントの場合は、リモート接続に対する UAC の制限(ホストのレジストリ LocalAccountTokenFilterPolicy)。なお「接続情報の保存」は認証を確認しないため、サインインの失敗はここで初めて分かります。',
 }

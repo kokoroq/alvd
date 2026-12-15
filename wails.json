@@ -8,12 +8,12 @@
   "frontend:dev:serverUrl": "auto",
   "author": {
     "name": "kokoroq",
-    "email": "kokoroq.ext@outlook.com"
+    "email": "85012304+kokoroq@users.noreply.github.com"
   },
   "info": {
     "companyName": "Team kokoroq",
     "productName": "ALVD",
-    "productVersion": "0.2.0",
+    "productVersion": "0.3.0",
     "copyright": "Copyright (c) 2026 - present kokoroq",
     "comments": "App for creating VM for evaluation"
   },

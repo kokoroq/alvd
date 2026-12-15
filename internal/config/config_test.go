@@ -208,3 +208,30 @@ func TestValidateAdminPassword(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateTimeZone(t *testing.T) {
+	for _, ok := range []string{"", "  ", "Tokyo Standard Time", "UTC", "UTC+12", "UTC-11", "Pacific Standard Time (Mexico)", "W. Europe Standard Time", "Mid-Atlantic Standard Time"} {
+		if err := ValidateTimeZone(ok); err != nil {
+			t.Errorf("%q must be accepted: %v", ok, err)
+		}
+	}
+	for _, bad := range []string{"Tokyo'; Remove-Item x", "a$(b)", "-Tokyo", "Tokyo\nTime", "東京", strings.Repeat("a", 80)} {
+		err := ValidateTimeZone(bad)
+		if me, ok := msg.As(err); !ok || me.Code != msg.TimeZoneInvalid {
+			t.Errorf("%q must be rejected with TimeZoneInvalid, got %v", bad, err)
+		}
+	}
+}
+
+// timeZone is an added field: a file written before it existed must still be read.
+func TestTimeZoneIsOptionalInTheFile(t *testing.T) {
+	old, err := Parse([]byte(`{"schemaVersion":1,"nodeName":"n","ntpServers":"ntp.nict.jp"}`))
+	if err != nil || old.Vars.TimeZone != "" || old.Newer {
+		t.Fatalf("unexpected result: %+v, %v", old, err)
+	}
+	data, _ := Marshal(Variables{TimeZone: "Tokyo Standard Time"})
+	got, err := Parse(data)
+	if err != nil || got.Vars.TimeZone != "Tokyo Standard Time" {
+		t.Fatalf("the time zone did not survive a round trip: %+v, %v", got, err)
+	}
+}

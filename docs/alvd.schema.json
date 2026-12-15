@@ -123,6 +123,15 @@
         "ntp.nict.jp",
         "192.168.1.1, ntp.nict.jp"
       ]
+    },
+    "timeZone": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9](?:[A-Za-z0-9 .()+-]{0,62}[A-Za-z0-9)])?)?$",
+      "description": "Windows time zone ID set in the VM by the setup step (Set-TimeZone -Id). Empty: the time zone is not changed. A file saved before this property existed does not have it, which is the same as empty.",
+      "examples": [
+        "Tokyo Standard Time",
+        "UTC"
+      ]
     }
   },
   "additionalProperties": true,
@@ -164,7 +173,8 @@
       "prefixLength": "24",
       "defaultGateway": "192.168.1.1",
       "dnsAddress": "192.168.1.1",
-      "ntpServers": "ntp.nict.jp"
+      "ntpServers": "ntp.nict.jp",
+      "timeZone": "Tokyo Standard Time"
     }
   ]
 }

@@ -670,7 +670,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 #### github.com/wailsapp/wails/v2
 
-- github.com/wailsapp/wails/v2 v2.17.0 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.0/v2/LICENSE
+- github.com/wailsapp/wails/v2 v2.17.1 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.1/v2/LICENSE
 
 ```
 MIT License
@@ -698,7 +698,7 @@ SOFTWARE.
 
 #### github.com/wailsapp/wails/v2/internal/frontend/desktop/windows/winc
 
-- github.com/wailsapp/wails/v2/internal/frontend/desktop/windows/winc v2.17.0 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.0/v2/internal\frontend\desktop\windows\winc\LICENSE
+- github.com/wailsapp/wails/v2/internal/frontend/desktop/windows/winc v2.17.1 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.1/v2/internal\frontend\desktop\windows\winc\LICENSE
 
 ```
 MIT License
@@ -726,7 +726,7 @@ SOFTWARE.
 
 #### github.com/wailsapp/wails/v2/internal/go-common-file-dialog/cfd
 
-- github.com/wailsapp/wails/v2/internal/go-common-file-dialog/cfd v2.17.0 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.0/v2/internal\go-common-file-dialog\LICENSE
+- github.com/wailsapp/wails/v2/internal/go-common-file-dialog/cfd v2.17.1 (MIT) - https://github.com/wailsapp/wails/blob/v2.17.1/v2/internal\go-common-file-dialog\LICENSE
 
 ```
 MIT License
@@ -754,7 +754,7 @@ SOFTWARE.
 
 #### github.com/wailsapp/wails/v2/internal/typescriptify
 
-- github.com/wailsapp/wails/v2/internal/typescriptify v2.17.0 (Apache-2.0) - https://github.com/wailsapp/wails/blob/v2.17.0/v2/internal\typescriptify\LICENSE.txt
+- github.com/wailsapp/wails/v2/internal/typescriptify v2.17.1 (Apache-2.0) - https://github.com/wailsapp/wails/blob/v2.17.1/v2/internal\typescriptify\LICENSE.txt
 
 ```
 Apache License
@@ -962,10 +962,10 @@ Apache License
 
 #### Go standard library, golang.org/x/net/html, golang.org/x/sys/windows, golang.org/x/text
 
-- Go standard library go1.27.3 (BSD-3-Clause) - https://go.dev/
-- golang.org/x/net/html v0.56.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/net/+/v0.56.0:LICENSE
-- golang.org/x/sys/windows v0.46.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/sys/+/v0.46.0:LICENSE
-- golang.org/x/text v0.39.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/text/+/v0.39.0:LICENSE
+- Go standard library go1.27.4 (BSD-3-Clause) - https://go.dev/
+- golang.org/x/net/html v0.60.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/net/+/v0.60.0:LICENSE
+- golang.org/x/sys/windows v0.48.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/sys/+/v0.48.0:LICENSE
+- golang.org/x/text v0.42.0 (BSD-3-Clause) - https://cs.opensource.google/go/x/text/+/v0.42.0:LICENSE
 
 ```
 Copyright 2009 The Go Authors.

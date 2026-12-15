@@ -13,6 +13,16 @@ export const okResult = (code = 'msg.auto.success', extra = {}) => ({
     ...extra,
 })
 
+export const emptyListing = (extra = {}) => ({
+    path: '',
+    parent: '',
+    notFound: false,
+    selected: '',
+    truncated: false,
+    entries: [],
+    ...extra,
+})
+
 export const failResult = (code, extra = {}) => okResult(code, { success: false, ...extra })
 
 export const createBackendMock = () => ({
@@ -26,6 +36,14 @@ export const createBackendMock = () => ({
     SaveJSONFile: vi.fn(async () => okResult('msg.json.saved', { params: { path: 'a.json', bytes: '1' } })),
     LoadJSONFile: vi.fn(),
     OpenURL: vi.fn(),
+    ListHostNetwork: vi.fn(async () => ({
+        success: true,
+        code: '',
+        params: null,
+        detail: '',
+        network: { switches: [], adapters: [] },
+    })),
+    BrowseRemote: vi.fn(async () => ({ success: true, code: '', params: null, detail: '', listing: emptyListing() })),
 })
 
 // A module with the functions of createBackendMock that call the function of the same name of

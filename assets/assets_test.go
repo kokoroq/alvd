@@ -54,3 +54,18 @@ func TestInstallOSWaitsForSetupCompletion(t *testing.T) {
 		}
 	}
 }
+
+// setup.ps1 sets the time zone from alvd.json (timeZone) and stops on an unknown one.
+func TestSetupConfiguresTheTimeZone(t *testing.T) {
+	data, _ := Read("setup.ps1")
+	text := string(data)
+	for _, want := range []string{"$ALPARAM.timeZone", "Get-TimeZone -ListAvailable", "Set-TimeZone -Id", "-ErrorAction Stop"} {
+		if !strings.Contains(text, want) {
+			t.Errorf("setup.ps1 does not contain %q", want)
+		}
+	}
+	// an empty value must leave the time zone alone
+	if !strings.Contains(text, "IsNullOrEmpty($TimeZone)") {
+		t.Error("setup.ps1 must skip the time zone when it is empty")
+	}
+}

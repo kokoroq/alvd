@@ -105,7 +105,17 @@ export default function RecommendedDeployPage({ onBack }) {
             />
 
             <div className="flex-grow-1 overflow-auto p-4">
-                <h5 className="mb-4">{currentTab.title}</h5>
+                {/* Save / open alvd.json: at the top, so they can be reached without scrolling down */}
+                <div className="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <h5 className="mb-0">{currentTab.title}</h5>
+                    <div className="d-flex gap-2 flex-shrink-0">
+                        <JsonFileButtons
+                            onSave={() => f.saveJson(toVariables(form, currentTab.phase))}
+                            onLoad={handleJsonLoad}
+                            disabled={busy}
+                        />
+                    </div>
+                </div>
 
                 <FormSections
                     sections={currentTab.sections}
@@ -118,11 +128,6 @@ export default function RecommendedDeployPage({ onBack }) {
 
                 <div className="d-flex justify-content-end">
                     <div className="d-flex gap-2">
-                        <JsonFileButtons
-                            onSave={() => f.saveJson(toVariables(form, currentTab.phase))}
-                            onLoad={handleJsonLoad}
-                            disabled={busy}
-                        />
                         {currentTab.phase === PHASES.RECOMMENDED_2 && (
                             <button
                                 type="button"

@@ -98,6 +98,15 @@ func New(version, action string, secrets ...string) *Log {
 	return l
 }
 
+// NewMasking returns a Log that writes no file and only masks secrets (Mask). It is for small,
+// repeated actions (browsing the folders of the host) whose failure reason is shown on the screen
+// instead of being written to a log file of its own.
+func NewMasking(secrets ...string) *Log {
+	l := &Log{}
+	l.AddSecrets(secrets...)
+	return l
+}
+
 // AddSecrets registers values (passwords) that must never appear in the log.
 func (l *Log) AddSecrets(secrets ...string) {
 	if l == nil {

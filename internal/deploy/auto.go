@@ -55,7 +55,10 @@ func ValidateAuto(vars config.Variables, adminPassword string) error {
 	if err := config.ValidateAdminPassword(adminPassword); err != nil {
 		return err
 	}
-	return config.ValidateNTPServers(vars.NTPServers)
+	if err := config.ValidateNTPServers(vars.NTPServers); err != nil {
+		return err
+	}
+	return config.ValidateTimeZone(vars.TimeZone)
 }
 
 // RunAuto runs the auto deploy: VM creation (Phase.1 without data disks), unattended OS

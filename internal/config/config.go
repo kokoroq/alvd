@@ -88,6 +88,10 @@ type Variables struct {
 	// *** NTP client (inside the VM) ***
 	// Comma / semicolon / space separated NTP servers. Empty = do not configure.
 	NTPServers string `json:"ntpServers"`
+
+	// TimeZone is the Windows time zone ID set in the VM (for example "Tokyo Standard Time").
+	// Empty = do not change the time zone. (Added after schemaVersion 1 was defined: a file without it is still valid.)
+	TimeZone string `json:"timeZone"`
 }
 
 // DataDir returns a writable, per-user directory for locally generated files such as alvd.json.
@@ -248,6 +252,20 @@ func ValidateNTPServers(s string) error {
 		}
 	}
 	return nil
+}
+
+// timeZoneRe accepts a Windows time zone ID such as "Tokyo Standard Time", "UTC+12" or
+// "Pacific Standard Time (Mexico)": letters, digits, spaces and . ( ) + - only.
+// Whether the ID really exists is checked by setup.ps1 inside the VM (Get-TimeZone -ListAvailable).
+var timeZoneRe = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9 .()+\-]{0,62}[A-Za-z0-9)])?$`)
+
+// ValidateTimeZone returns an error when s is not a possible Windows time zone ID. Empty is valid (not configured).
+func ValidateTimeZone(s string) error {
+	s = strings.TrimSpace(s)
+	if s == "" || timeZoneRe.MatchString(s) {
+		return nil
+	}
+	return msg.New(msg.TimeZoneInvalid, msg.Params{"value": s}, "invalid time zone: %q", s)
 }
 
 // computerNameRe is a NetBIOS computer name: 1-15 characters, letters / digits / hyphen,
